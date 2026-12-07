@@ -353,10 +353,10 @@ public class AppTest {
     }
 
     @Test
-    public void tileAndShortcutOpenTheCamera() {
+    public void tileAndShortcutOpenTheCamera() throws Exception {
         assertEquals(CaptureActivity.class.getName(), MealTile.captureIntent(app).getComponent().getClassName());
         ComponentName c = new ComponentName(app, CaptureActivity.class);
-        assertNotNull(shadowOf(app.getPackageManager()).getActivityInfo(c));
+        assertTrue("startable from the launcher shortcut", app.getPackageManager().getActivityInfo(c, 0).exported);
     }
 
     @Test
