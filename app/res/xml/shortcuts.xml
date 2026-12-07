@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_photo"
+        android:shortcutId="meal_photo"
+        android:shortcutLongLabel="@string/meal_photo"
+        android:shortcutShortLabel="@string/meal_photo_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="local.health.CaptureActivity"
+            android:targetPackage="local.health" />
+    </shortcut>
+</shortcuts>

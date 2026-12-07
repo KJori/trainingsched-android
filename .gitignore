@@ -1,0 +1,17 @@
+# Signing key: keep out of the public repo
+signing/
+*.jks
+*.keystore
+
+# Build output (attach APKs to GitHub Releases instead)
+*.apk
+build/
+rtest/target/
+
+# Test harness downloads and output
+rtest/lib/
+rtest/cfg/
+rtest/tc/
+rtest/test_out.txt
+fdroid-site/
+rtest/screenshots/

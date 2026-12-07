@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon for older launchers (round, flat); Android 8+ uses the adaptive icon in drawable-anydpi-v26. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FF1C2F45" android:pathData="M24,24m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0" />
+    <path android:fillColor="#FFEEF2F7" android:pathData="M10,33l9,-14 6,8.5 4,-5.5 9,11z" />
+    <path android:fillColor="#FF8FB6DD" android:pathData="M32,16m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+</vector>

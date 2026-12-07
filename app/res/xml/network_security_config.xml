@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain http is allowed so the phone can reach Home Assistant on the home network (http://192.168.x.x:8095).
+     Net.java refuses http to anything but private addresses (Addr.java), so the token never goes over
+     plain http on the internet. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

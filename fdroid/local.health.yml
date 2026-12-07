@@ -1,0 +1,19 @@
+Categories:
+  - Sports & Health
+License: Unknown
+SourceCode: https://github.com/KJori/trainingsched-android
+IssueTracker: https://github.com/KJori/trainingsched-android/issues
+
+AutoName: Health
+Name: Health
+Summary: Meal photos in one tap and your training plan, for your own trainingsched server
+Description: |-
+  The phone side of trainingsched, a household health app you run yourself (as a Home Assistant
+  app or in Docker).
+
+  * Photo of a meal in one tap: from the app, a home-screen shortcut or a Quick Settings tile
+  * Photos are kept on the phone until your server is in reach, then sent by themselves
+  * The next two weeks of your plan, shown even without a connection
+  * Pairs with your server by scanning a QR code; talks to nothing else
+
+  Needs a trainingsched server: https://github.com/KJori/trainingsched

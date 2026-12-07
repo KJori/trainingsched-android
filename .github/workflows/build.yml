@@ -1,0 +1,65 @@
+name: Build and test
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # lets the workflow push the screenshots branch (the F-Droid repo uses them)
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: rtest/pom.xml
+
+      - name: Android SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34" > /dev/null
+
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p signing
+            echo "$KEYSTORE_B64" | base64 -d > signing/release.jks
+            echo "SIGNED=release" >> "$GITHUB_ENV"
+          else
+            echo "SIGNED=throwaway: fine, the F-Droid build in KJori/btoffwifiSSID signs with the app key"
+            echo "SIGNED=throwaway" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build APK
+        run: ANDROID_SDK_ROOT="$ANDROID_HOME" ./build.sh
+
+      - name: Run tests
+        run: ANDROID_SDK_ROOT="$ANDROID_HOME" rtest/ci.sh
+
+      - name: Publish screenshots (screenshots branch)
+        if: always() && hashFiles('rtest/screenshots/*.png') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd rtest/screenshots
+          git init -q -b screenshots
+          git add *.png
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Screenshots of ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" screenshots
+
+      - name: Upload APK and test log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Health-${{ env.SIGNED }}-${{ github.sha }}
+          path: |
+            Health.apk
+            rtest/test_out.txt
+          if-no-files-found: ignore

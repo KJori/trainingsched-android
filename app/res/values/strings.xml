@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Health</string>
+    <string name="meal_photo">Photo of a meal</string>
+    <string name="meal_photo_short">Meal photo</string>
+    <string name="today">Today</string>
+    <string name="coming_days">Coming days</string>
+    <string name="settings">This phone</string>
+    <string name="send_now">Send and update now</string>
+    <string name="unpair">Unpair</string>
+    <string name="unpair_confirm">Tap again to unpair</string>
+    <string name="pair">Pair</string>
+    <string name="pair_title">Pair with your server</string>
+    <string name="pair_help">On the server\'s web page, open Settings → Phone app → Pair a phone. Scan the QR code with this phone\'s camera, or copy the link and paste it here.</string>
+    <string name="pair_hint">trainingsched://pair?c=…</string>
+    <string name="paired_with">Paired as %1$s</string>
+    <string name="saved_photo">Meal photo saved</string>
+    <string name="saved_photo_waiting">Meal photo saved. It\'s sent when the server is in reach.</string>
+    <string name="no_camera">No camera app found</string>
+    <string name="pair_first">Pair the app with your server first</string>
+    <string name="rest_day">Rest day. Nothing planned.</string>
+    <string name="free_day">Nothing planned.</string>
+    <string name="no_plan">No plan for this day yet. It updates when the phone reaches the server.</string>
+    <string name="no_training">Training isn\'t switched on for you.</string>
+</resources>
