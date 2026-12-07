@@ -212,7 +212,7 @@ public class AppTest {
         assertTrue(r.unreachable);
         assertTrue(r.retry());
         assertEquals(1, store.waitingCount());
-        assertTrue(prefs.lastError().contains("isn't in reach"));
+        assertEquals(Sync.UNREACHABLE, prefs.lastError());
 
         server.unreachable.clear();
         r = Sync.run(app);
@@ -285,6 +285,12 @@ public class AppTest {
         assertEquals(1, Sync.run(app).sent);
     }
 
+    @Test
+    public void justNotZeroMinutes() {
+        assertEquals("just now", MainActivity.ago(1_000_000, 1_030_000));
+        assertNotEquals("just now", MainActivity.ago(1_000_000, 1_000_000 + 5 * 60_000));
+    }
+
     // ---- the plan, offline ----
 
     @Test
@@ -299,7 +305,7 @@ public class AppTest {
         LinearLayout today = ac.get().findViewById(R.id.ll_today);
         assertEquals("Easy run 31 min", ((TextView) today.getChildAt(0)).getText().toString());
         TextView status = ac.get().findViewById(R.id.tv_status);
-        assertTrue(status.getText().toString().contains("isn't in reach"));
+        assertTrue(status.getText().toString().startsWith(Sync.UNREACHABLE));
         ac.pause().stop().destroy();
 
         MainActivity.clock = DAY0.plusDays(20); // past what the plan covers

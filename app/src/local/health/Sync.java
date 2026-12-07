@@ -34,6 +34,8 @@ final class Sync {
         boolean retry() { return !unauthorized && left > 0; }
     }
 
+    static final String UNREACHABLE = "The server isn't in reach right now.";
+
     /** Thrown when none of the addresses answered. */
     static final class Unreachable extends IOException {
         Unreachable(String m) { super(m); }
@@ -104,7 +106,6 @@ final class Sync {
     static Net.Response call(Prefs prefs, Pairing p, String method, String path, Map<String, String> headers, byte[] body) throws IOException {
         headers.put("Authorization", "Bearer " + p.token);
         int n = p.urls.size(), first = Math.max(0, Math.min(prefs.preferred(), n - 1));
-        StringBuilder tried = new StringBuilder();
         for (int k = 0; k < n; k++) {
             int i = (first + k) % n;
             String base = p.urls.get(i);
@@ -113,11 +114,10 @@ final class Sync {
                 if (i != prefs.preferred()) prefs.setPreferred(i);
                 return res;
             } catch (IOException e) {
-                if (tried.length() > 0) tried.append(", ");
-                tried.append(base);
+                // not in reach on this address: try the next
             }
         }
-        throw new Unreachable("The server isn't in reach (tried " + tried + ")");
+        throw new Unreachable(UNREACHABLE);
     }
 
     private static String message(Net.Response res) {

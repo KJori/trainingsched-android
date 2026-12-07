@@ -115,7 +115,8 @@ public class MainActivity extends Activity {
         boolean paired = p != null;
         findViewById(R.id.card_pair).setVisibility(paired ? View.GONE : View.VISIBLE);
         findViewById(R.id.card_phone).setVisibility(paired ? View.VISIBLE : View.GONE);
-        findViewById(R.id.btn_photo).setEnabled(paired);
+        findViewById(R.id.btn_photo).setVisibility(paired ? View.VISIBLE : View.GONE);
+        findViewById(R.id.tv_status).setVisibility(paired ? View.VISIBLE : View.GONE);
         ((TextView) findViewById(R.id.tv_who)).setText(paired ? p.name : getString(R.string.pair_title));
         ((TextView) findViewById(R.id.tv_status)).setText(status(p));
         if (paired) ((TextView) findViewById(R.id.tv_addresses)).setText(String.join("\n", p.urls));
@@ -129,13 +130,24 @@ public class MainActivity extends Activity {
         else if (p == null) s.append("Not paired yet.");
         else if (prefs.unauthorized()) s.append(prefs.lastError());
         else {
-            long last = prefs.lastContact();
-            s.append(last == 0 ? "Not in touch with the server yet." : "In touch with the server " + DateUtils.getRelativeTimeSpanString(last, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS) + ".");
-            if (prefs.lastError() != null) s.append("\n").append(prefs.lastError());
+            long last = prefs.lastContact(), now = System.currentTimeMillis();
+            String error = prefs.lastError();
+            if (error != null && error.equals(Sync.UNREACHABLE)) {
+                s.append(error);
+                if (last > 0) s.append(" Last in touch ").append(ago(last, now)).append(".");
+            } else {
+                s.append(last == 0 ? "Not in touch with the server yet." : "In touch with the server " + ago(last, now) + ".");
+                if (error != null) s.append("\n").append(error);
+            }
         }
         if (waiting > 0) s.append("\n").append(waiting == 1 ? "1 photo waiting" : waiting + " photos waiting")
-                .append(": sent as soon as the server is in reach.");
+                .append(": they go as soon as the server is in reach.");
         return s.toString();
+    }
+
+    static String ago(long then, long now) {
+        if (now - then < 60_000) return "just now";
+        return DateUtils.getRelativeTimeSpanString(then, now, DateUtils.MINUTE_IN_MILLIS).toString();
     }
 
     private void renderPlan(Plan plan, boolean paired) {
